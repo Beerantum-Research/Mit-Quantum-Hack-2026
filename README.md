@@ -11,7 +11,7 @@
 
 ## Overview
 
-This repository contains our team's submission for the [NVIDIA iQuHACK 2026 Challenge](https://github.com/iQuHACK/2026-NVIDIA) at MIT. The challenge tackles the **Low Autocorrelation Binary Sequences (LABS)** problem — a notoriously hard combinatorial optimization problem with critical applications in radar systems and telecommunications.
+This repository contains **Team Beerantum's** submission for the [NVIDIA iQuHACK 2026 Challenge](https://github.com/iQuHACK/2026-NVIDIA) at MIT. The challenge tackles the **Low Autocorrelation Binary Sequences (LABS)** problem — a notoriously hard combinatorial optimization problem with critical applications in radar systems and telecommunications.
 
 Our approach evolves the classical state-of-the-art **Memetic Tabu Search (MTS)** into a **hybrid quantum-enhanced workflow**, where quantum algorithm samples seed the classical MTS population. The solution leverages **NVIDIA CUDA-Q** for GPU-accelerated quantum simulation alongside GPU-accelerated classical search components.
 
@@ -38,14 +38,28 @@ Our hybrid strategy combines quantum sampling with classical local search:
 ## Repository Structure
 
 ```
-├── Phase 1/                # Prototyping & CPU validation (qBraid)
-│   ├── ...                 # Tutorial completion, algorithm design
-│   └── ...                 # Research & planning deliverables
+├── Phase 1/                                        # Prototyping & CPU validation (qBraid)
+│   ├── auxiliary_files/                             # Supporting data and helper files
+│   ├── images/
+│   │   └── 01_quantum_enhanced_optimization_LABS/   # Figures and plots from the tutorial
+│   ├── 01_quantum_enhanced_optimization_LABS_complete_final_Beerantum.ipynb
+│   │                                                # Main notebook: completed LABS tutorial
+│   └── PRD-Beerantum.md                             # Product Requirements Document / research plan
 │
-├── Phase 2/                # GPU acceleration & deployment (Brev)
-│   ├── ...                 # CUDA-Q implementation
-│   └── ...                 # Performance benchmarks & results
+├── Phase 2/                                         # GPU acceleration & deployment (Brev)
+│   ├── auxiliary_files/                              # Supporting data and helper files
+│   ├── Step A.ipynb                                  # Quantum algorithm implementation
+│   ├── Step C GPU Acceleration of the classical algorithm.ipynb
+│   │                                                 # GPU-accelerated MTS implementation
+│   ├── GPU Acceleration and Hardware Migration.ipynb  # Brev migration & hardware benchmarks
+│   ├── tests.py                                      # Unit tests and validation suite
+│   ├── Beerantum_Presentation.pptx                   # Final showcase presentation
+│   ├── AI_REPORT.md                                  # AI-driven workflow report
+│   ├── message_AI_report_complementary.txt            # Supplementary AI workflow notes
+│   ├── Drive and material.md                          # Links to shared resources and materials
+│   └── README.md                                      # Phase 2 specific documentation
 │
+├── .gitignore
 └── README.md
 ```
 
@@ -53,15 +67,15 @@ Our hybrid strategy combines quantum sampling with classical local search:
 
 Milestones completed during this phase:
 
-- **Ramp Up**: Completed the scaffolded LABS tutorial to master the state-of-the-art Memetic Tabu Search algorithm and understand the LABS optimization landscape.
-- **Research & Plan**: Designed a custom quantum strategy and acceleration plan, including choice of quantum ansatz, parameter optimization approach, and GPU deployment architecture.
+- **Ramp Up**: Completed the scaffolded LABS tutorial (`01_quantum_enhanced_optimization_LABS_complete_final_Beerantum.ipynb`), mastering the state-of-the-art Memetic Tabu Search algorithm and the LABS optimization landscape.
+- **Research & Plan**: Produced a detailed Product Requirements Document (`PRD-Beerantum.md`) outlining our quantum strategy, ansatz selection, parameter optimization approach, and GPU deployment architecture.
 
 ### Phase 2 — GPU Acceleration on Brev
 
 Milestones completed during this phase:
 
-- **Build**: Implemented the hybrid quantum-enhanced algorithm in CUDA-Q, validated on CPU, then migrated to NVIDIA Brev for full GPU acceleration across multiple hardware configurations (L4, T4, A100).
-- **Showcase & Retrospective**: Benchmarked performance, documented results, and presented findings including an analysis of the AI-driven development workflow.
+- **Build**: Implemented the hybrid quantum-enhanced algorithm across multiple notebooks — quantum algorithm design (`Step A.ipynb`), GPU-accelerated classical search (`Step C GPU Acceleration of the classical algorithm.ipynb`), and hardware migration to NVIDIA Brev (`GPU Acceleration and Hardware Migration.ipynb`). Validated with automated tests (`tests.py`).
+- **Showcase & Retrospective**: Delivered a final presentation (`Beerantum_Presentation.pptx`), documented the AI-assisted development workflow (`AI_REPORT.md`), and compiled performance benchmarks across GPU architectures (L4, T4, A100).
 
 ## Tech Stack
 
@@ -85,8 +99,8 @@ Milestones completed during this phase:
 
 ```bash
 # Clone the repository
-git clone https://github.com/vbinvu68/Nvidia-challenge-MIT-2026.git
-cd Nvidia-challenge-MIT-2026
+git clone https://github.com/Beerantum-Research/Mit-Quantum-Hack-2026.git
+cd Mit-Quantum-Hack-2026
 
 # Install CUDA-Q (see https://nvidia.github.io/cuda-quantum/latest/install.html)
 pip install cuda-quantum
@@ -102,9 +116,13 @@ jupyter notebook
 3. Ensure the `CUDA-Q (v0.13.0)` environment is installed.
 4. Set the notebook kernel to `Python 3 [cuda q-v0.13.0]`.
 
+## Team Beerantum 🍺⚛️
+
+We are **Beerantum Research** — a quantum computing team passionate about pushing the boundaries of hybrid quantum-classical optimization.
+
 ## Challenge Context
 
-This project was developed during **MIT iQuHACK 2026** (January 31 – February 1, 2026), a quantum computing hackathon hosted at MIT and organized in collaboration with NVIDIA. The challenge emphasized an agentic, AI-assisted development workflow where teams operated as Technical Leadership — decomposing the problem, delegating across team members and AI agents, and verifying results.
+This project was developed during **MIT iQuHACK 2026** (January 31 – February 1, 2026), the seventh edition of MIT's interdisciplinary quantum computing hackathon. The NVIDIA challenge emphasized an agentic, AI-assisted development workflow where teams operated as Technical Leadership — decomposing the problem, delegating across team members and AI agents, and verifying results.
 
 ## Acknowledgments
 
@@ -122,5 +140,5 @@ This project was developed during **MIT iQuHACK 2026** (January 31 – February 
 ---
 
 <p align="center">
-  Built with ⚛️ and 🔥 at MIT iQuHACK 2026
+  Built with ⚛️ and 🍺 by Team Beerantum at MIT iQuHACK 2026
 </p>
